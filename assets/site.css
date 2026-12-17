@@ -122,57 +122,71 @@ a { color: inherit; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: end;
+  align-items: center;
   padding: 0 var(--gutter);
-  min-height: 0;
 }
 
-.portrait {
+/* portrait + name: the name sits on the dark t-shirt at the bottom of the photo */
+.who {
   align-self: stretch;
   position: relative;
-  min-height: 560px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 28px;
 }
 
-.portrait img {
+.who picture {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.who img {
+  display: block;
   width: 100%;
   height: auto;
   max-height: 100%;
   object-fit: cover;
   object-position: 50% 0;
-  /* fade every edge into the slate ground, strongest at the bottom */
+  /* fade every edge into the slate ground */
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 98%),
-    linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 18%, #000 66%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 98%),
-    linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 18%, #000 66%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
   mask-composite: intersect;
+}
+
+.name { position: relative; z-index: 1; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.3rem + 2.6vw, 3.9rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgb(16 24 28 / .55);
+}
+
+.role {
+  margin: .55rem 0 0;
+  color: var(--mist);
+  font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem);
 }
 
 .intro {
   position: relative;
   z-index: 1;
-  padding: 28px 0 36px;
+  padding: 24px 0 32px;
   /* the editor reaches back over the portrait's shoulder */
-  margin-left: clamp(-120px, -6vw, -40px);
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 1.2rem + 2.9vw, 4rem);
-  line-height: 1.02;
-  font-weight: 650;
-  letter-spacing: -.028em;
-  text-wrap: balance;
-}
-
-.role {
-  margin: .5rem 0 1.6rem;
-  color: var(--mist);
-  font-size: clamp(1.0625rem, .95rem + .4vw, 1.3rem);
+  margin-left: clamp(-96px, -5vw, -32px);
 }
 
 /* ---------- editor ---------- */
@@ -326,27 +340,19 @@ h1 {
 
 /* ---------- smaller screens ---------- */
 
-@media (max-width: 1100px) {
-  .intro { margin-left: -40px; }
-}
-
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
-  .portrait {
+  .who {
     min-height: 0;
-    height: min(62svh, 560px);
+    height: min(76svh, 640px);
     margin: -8px calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter) 20px;
   }
-  .portrait img { object-position: 50% 20%; }
-  .intro {
-    margin: -88px 0 0;
-    padding: 0 0 32px;
-  }
-  h1 { max-width: none; }
-  .role { margin-bottom: 1.5rem; }
+  .who img { width: min(100%, 520px); }
+  .intro { margin: 0; padding: 4px 0 32px; }
   .editor { border-radius: 10px; }
   .titlebar { padding: 8px 10px 8px 12px; gap: 8px; }
   .lights { gap: 6px; }
