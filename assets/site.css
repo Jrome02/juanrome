@@ -340,19 +340,35 @@ h1 {
 
 /* ---------- smaller screens ---------- */
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
+  /* stacked: the photo sets the block's height and the name sits on its lower edge */
   .who {
+    display: block;
     min-height: 0;
-    height: min(76svh, 640px);
-    margin: -8px calc(var(--gutter) * -1) 0;
-    padding: 0 var(--gutter) 20px;
+    padding: 0;
+    margin-top: -8px;
   }
-  .who img { width: min(100%, 520px); }
-  .intro { margin: 0; padding: 4px 0 32px; }
+  .who picture {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: min(100% + var(--gutter) * 2, 560px);
+    margin-left: calc(var(--gutter) * -1);
+  }
+  .name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+  }
+  .intro { margin: 0; padding: 8px 0 32px; max-width: 720px; }
+}
+
+@media (max-width: 860px) {
   .editor { border-radius: 10px; }
   .titlebar { padding: 8px 10px 8px 12px; gap: 8px; }
   .lights { gap: 6px; }
