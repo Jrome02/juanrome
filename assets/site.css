@@ -116,16 +116,6 @@ a { color: inherit; }
   transition: color .2s, background-size .25s var(--ease-out);
 }
 .top nav a:hover { color: var(--paper); background-size: 100% 1px; }
-.top nav { align-items: baseline; }
-.top nav a.btn {
-  color: var(--amber);
-  padding: 7px 14px;
-  border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
-  border-radius: 999px;
-  background: none;
-  transition: color .2s, background-color .2s, border-color .2s;
-}
-.top nav a.btn:hover { color: var(--slate-deep); background-color: var(--amber); border-color: var(--amber); }
 
 /* ---------- hero ---------- */
 
@@ -195,6 +185,26 @@ h1 {
   color: var(--mist);
   font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem);
 }
+
+/* the one call to action: same amber as Run, so "do something" always looks the same */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 1.1rem;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .14), 0 10px 24px -10px rgb(242 180 65 / .55);
+  transition: transform .12s var(--ease-out), filter .2s;
+}
+.cta:hover { filter: brightness(1.07); }
+.cta:active { transform: translateY(1px); }
+.cta:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 
 .intro {
   position: relative;
@@ -276,6 +286,21 @@ h1 {
 }
 
 .code code { font-family: inherit; }
+
+.expand {
+  display: block;
+  width: 100%;
+  padding: 9px 16px;
+  border: 0;
+  border-top: 1px dashed #d0d8d5;
+  background: var(--paper);
+  color: var(--syn-fn);
+  font: 600 .8125rem/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.expand:hover { text-decoration: underline; }
+.expand[hidden] { display: none; }
 
 .line {
   display: inline-block;
@@ -446,6 +471,15 @@ h1 {
     padding: 12px 14px 16px;
     min-height: 0;
   }
+
+  /* short window onto the code that follows the running line, so the output stays close */
+  .editor.capped .code {
+    position: relative;
+    max-height: 13.2em;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+  .editor.capped .code.at-end { mask-image: none; }
 }
 
 @media (max-width: 380px) {
@@ -463,5 +497,4 @@ h1 {
 @media (max-width: 430px) {
   .top { padding-left: 16px; padding-right: 16px; }
   .top nav { gap: .85rem; font-size: .9375rem; }
-  .top nav a.btn { padding: 5px 11px; }
 }

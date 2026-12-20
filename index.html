@@ -24,8 +24,7 @@
 
 <header class="top">
   <a class="mark" href="/">juanrome</a>
-  <nav aria-label="Site">
-    <a class="btn" href="/experience">Experience</a>
+  <nav aria-label="Contact">
     <a href="https://www.linkedin.com/in/juan-rodriguez-m1/" rel="me noopener" target="_blank">LinkedIn</a>
     <a href="mailto:juanrome.tech@gmail.com">Email</a>
   </nav>
@@ -40,6 +39,7 @@
     <div class="name">
       <h1>Juan Camilo Rodríguez</h1>
       <p class="role">Cloud operations, DevOps and FinOps on Azure</p>
+      <a class="cta" href="/experience">Explore my experience</a>
     </div>
   </div>
 
@@ -55,7 +55,7 @@
         <span id="run-hint" class="sr-only">Runs the function and prints the introduction in the console below</span>
       </div>
 
-<pre class="code" tabindex="0" aria-label="Source code of introduction.py"><code><span class="line" data-line="1"><span class="kw">from</span> cloud <span class="kw">import</span> azure, terraform</span>
+<pre class="code" id="code" tabindex="0" aria-label="Source code of introduction.py"><code><span class="line" data-line="1"><span class="kw">from</span> cloud <span class="kw">import</span> azure, terraform</span>
 <span class="line" data-line="2"><span class="kw">from</span> life <span class="kw">import</span> <span class="cls">Engineer</span>, <span class="cls">Pereira</span></span>
 <span class="line" data-line="3"></span>
 <span class="line" data-line="4"><span class="kw">def</span> <span class="fn">introduction</span>() -&gt; <span class="cls">Engineer</span>:</span>
@@ -74,6 +74,7 @@
 <span class="line" data-line="17" style="--i:4">    <span class="kw">return</span> me.<span class="fn">say</span>(<span class="str">"Cloud that costs less and ships faster."</span>)</span>
 <span class="line" data-line="18"></span>
 <span class="line" data-line="19"><span class="fn">introduction</span>()</span></code></pre>
+      <button class="expand" type="button" aria-controls="code" aria-expanded="false" hidden>Show all 19 lines</button>
 
       <div class="console" aria-label="Console output">
         <p class="cmd"><span class="prompt" aria-hidden="true">$</span> python introduction.py</p>
