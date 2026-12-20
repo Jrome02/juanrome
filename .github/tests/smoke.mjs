@@ -8,6 +8,7 @@ let failed = 0;
 
 async function check(name, url, viewport, body) {
   const page = await browser.newPage();
+  await page.setCacheEnabled(false); // every check starts like a first visit
   await page.setViewport(viewport);
   const errors = [];
   page.on("pageerror", (e) => errors.push(`JS: ${e.message}`));
