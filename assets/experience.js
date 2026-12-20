@@ -45,7 +45,7 @@
 
   function layout() {
     const vertical = matchMedia("(max-width: 760px)").matches;
-    const W = svg.parentElement.clientWidth - (vertical ? 0 : 0);
+    const W = svg.getBoundingClientRect().width; // the svg itself, so 1 unit = 1px and the reserved height matches
     const tMax = 15.6;
     let pt, w, h;
     if (!vertical) {
@@ -134,7 +134,7 @@
           ? `<circle class="pulse" cx="${x}" cy="${y}" r="14"/><rect class="here-bg" x="${x + 16}" y="${y - 12}" width="96" height="24" rx="12"/><text class="here" x="${x + 64}" y="${y + 4.5}" text-anchor="middle">YOU ARE HERE</text>`
           : `<circle class="pulse" cx="${x}" cy="${y}" r="14"/>`)
         : "";
-      out.push(`<g class="st${s.xfer ? " xfer" : ""}" data-id="${id}" tabindex="0" role="button" aria-pressed="${id === selected}" aria-label="${esc(s.name)}, ${esc(s.d)}">
+      out.push(`<g class="st${s.xfer ? " xfer" : ""}" data-id="${id}" tabindex="0" role="button" aria-pressed="${id === selected}">
         <circle class="halo" cx="${x}" cy="${y}" r="24"/>${here}${stop}${label}</g>`);
     });
     // the train

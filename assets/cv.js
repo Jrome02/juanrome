@@ -219,18 +219,20 @@ window.CV = {
       problem:
         "A personal site that says who I am in a few seconds and looks like nobody else's, without a framework to maintain.",
       approach: [
-        "The home page is a code editor: introduction() runs on load and prints a plain-English introduction.",
-        "No build step: one HTML file, one stylesheet, one script, self-hosted fonts.",
-        "The portrait went from 1.8 MB to 34 KB as WebP; the whole page is under 150 KB.",
-        "Published with a deploy script that ships only committed code; next up is a dev → qa → main pipeline with security scans.",
+        "The home page is a code editor: introduction() runs when it comes into view and prints a plain-English introduction. On phones the code follows the running line, so the result stays on screen.",
+        "This experience page is a transit map drawn from one data file, the same file that holds my CV.",
+        "No framework and no build step: hand-written HTML, CSS and JavaScript, self-hosted fonts, WebP images.",
+        "Strict security headers and a Content Security Policy; asset URLs carry the commit, so a deploy never meets a stale cache.",
+        "A deploy script ships only committed code; next up is a dev → qa → main pipeline with security scans.",
       ],
       facts: [
         { k: "Framework", v: "none" },
-        { k: "Page weight", v: "< 150 KB" },
+        { k: "Home page weight", v: "~136 KB" },
+        { k: "Lighthouse", v: "100 performance, 100 accessibility" },
         { k: "Portrait", v: "1.8 MB → 34 KB" },
         { k: "Hosting", v: "the mini PC, via Cloudflare Tunnel" },
       ],
-      stack: ["HTML", "CSS", "JavaScript", "Caddy", "Cloudflare"],
+      stack: ["HTML", "CSS", "JavaScript", "SVG", "Caddy", "Cloudflare"],
     },
     {
       id: "thesis",
