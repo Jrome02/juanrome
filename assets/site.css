@@ -116,6 +116,18 @@ a { color: inherit; }
   transition: color .2s, background-size .25s var(--ease-out);
 }
 .top nav a:hover { color: var(--paper); background-size: 100% 1px; }
+.top nav { align-items: baseline; }
+/* desktop repeats the call to action in the header; on phones the button under the role is enough */
+.top nav a.btn {
+  color: var(--amber);
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
+  border-radius: 999px;
+  background: none;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.top nav a.btn:hover { color: var(--slate-deep); background-color: var(--amber); border-color: var(--amber); }
+@media (max-width: 860px) { .top nav a.btn { display: none; } }
 
 /* ---------- hero ---------- */
 
