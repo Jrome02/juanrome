@@ -1,0 +1,9 @@
+{
+  "name": "juanrome-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser smoke tests for juanrome.com. Lives under .github so deploy-site never publishes it.",
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

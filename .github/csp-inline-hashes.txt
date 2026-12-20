@@ -1,0 +1,3 @@
+# Inline <script> blocks the production CSP allows (script-src in /opt/caddy/sites/juanrome.caddy).
+# index.html: document.documentElement.classList.add("js")
+sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=
