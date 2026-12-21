@@ -33,13 +33,13 @@
   --ink: #17232a;          /* text on paper */
   --amber: #f2b441;        /* run, focus, executing line */
 
-  /* syntax, all ≥ 4.5:1 on --paper */
+  /* syntax, all ≥ 4.5:1 on --paper and on the executing-line highlight */
   --syn-kw: #1d6470;
   --syn-fn: #0f6b4a;
   --syn-cls: #7a4a12;
   --syn-str: #8a5300;
   --syn-num: #b0353f;
-  --syn-com: #5d6e72;
+  --syn-com: #56666a;
 
   --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
